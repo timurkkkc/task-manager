@@ -1,7 +1,10 @@
-function TaskList(){
+function TaskList(props){
+    console.log(props.tasks);
     return(
         <div>
-            <p>Изучить React</p>
+            {props.tasks.map(function(item){
+                return <p key={item}>{item}</p>
+            })}
         </div>
     )
 }
