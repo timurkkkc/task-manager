@@ -28,11 +28,19 @@ function App() {
     setTasks(updateTasks)
   }
 
+  function deleteTasks(id){
+    let result = tasks.filter(function(item){
+      return item.id !== id
+    })
+
+    setTasks(result)
+  }
+
   return (
     <div>
       <h1>Мои задачи</h1>
       <TaskForm onAdd = {addTasks}/>
-      <TaskList tasks={tasks} onToggle = {toggleTask} />
+      <TaskList tasks={tasks} onToggle = {toggleTask} onDelete = {deleteTasks}/>
     </div>
   )
 }

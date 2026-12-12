@@ -12,6 +12,9 @@ function TaskList(props){
                         <button onClick={function(){
                             {props.onToggle(item.id)}
                         }}>Изменить статус</button>
+                        <button onClick={function(){
+                            {props.onDelete(item.id)}
+                        }}>удалить</button>
                     </div>
                 )
             })}
