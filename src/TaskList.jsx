@@ -1,9 +1,8 @@
 function TaskList(props){
-    console.log(props.tasks);
     return(
         <div>
             {props.tasks.map(function(item){
-                return <p key={item}>{item}</p>
+                return <p key={item.id}>{item.title}</p>
             })}
         </div>
     )

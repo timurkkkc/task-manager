@@ -3,10 +3,19 @@ import TaskForm from "./TaskForm.jsx";
 import TaskList from "./TaskList.jsx";
 
 function App() {
-  const [tasks, setTasks] = useState(["Изучить React"])
+  const [tasks, setTasks] = useState([{
+    id: 1,
+    title: "Изучить React",
+    completed: false
+  }])
 
   function addTasks(text) {
-    setTasks([...tasks, text]);
+    let newTasks = {
+      title: text,
+      completed: false,
+      id: crypto.randomUUID()
+    }
+    setTasks([...tasks, newTasks]);
   }
   return (
     <div>
