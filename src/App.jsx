@@ -17,11 +17,22 @@ function App() {
     }
     setTasks([...tasks, newTasks]);
   }
+
+  function toggleTask(id){
+    const updateTasks = tasks.map(function(item){
+      if(item.id === id){
+        return {...item, completed: !item.completed}
+      }
+      return item;
+    })
+    setTasks(updateTasks)
+  }
+
   return (
     <div>
       <h1>Мои задачи</h1>
       <TaskForm onAdd = {addTasks}/>
-      <TaskList tasks={tasks} />
+      <TaskList tasks={tasks} onToggle = {toggleTask} />
     </div>
   )
 }
