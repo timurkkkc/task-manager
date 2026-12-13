@@ -8,6 +8,7 @@ function App() {
     title: "Изучить React",
     completed: false
   }])
+  const[filter, setFilter] = useState("all")
 
   function addTasks(text) {
     let newTasks = {
@@ -36,11 +37,37 @@ function App() {
     setTasks(result)
   }
 
+  let visibleTasks = tasks;
+  
+  if(filter === "active"){
+    visibleTasks = tasks.filter(function(item){
+      return item.completed === false
+    })
+  }
+
+  if(filter === "completed"){
+    visibleTasks = tasks.filter(function(item){
+      return item.completed === true
+    })
+  }
+
   return (
     <div>
       <h1>Мои задачи</h1>
       <TaskForm onAdd = {addTasks}/>
-      <TaskList tasks={tasks} onToggle = {toggleTask} onDelete = {deleteTasks}/>
+      <TaskList tasks={visibleTasks} onToggle = {toggleTask} onDelete = {deleteTasks}/>
+
+      <button onClick={function(){
+        setFilter("all")
+      }}>Все</button>
+
+      <button onClick={function(){
+        setFilter("active")
+      }}>Активные</button>
+
+      <button onClick={function(){
+        setFilter("completed")
+      }}>Выполненные</button>
     </div>
   )
 }
