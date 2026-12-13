@@ -1,13 +1,22 @@
 import { useState } from "react";
+import { useEffect } from "react";
 import TaskForm from "./TaskForm.jsx";
 import TaskList from "./TaskList.jsx";
 
 function App() {
-  const [tasks, setTasks] = useState([{
-    id: 1,
-    title: "Изучить React",
-    completed: false
-  }])
+  const [tasks, setTasks] = useState(function(){
+    const savedTasks = localStorage.getItem("tasks")
+    if(savedTasks !== null){
+      return JSON.parse(savedTasks)
+    }else{
+      return []
+    }
+  })
+
+  useEffect(function(){
+    localStorage.setItem("tasks", JSON.stringify(tasks)); 
+  }, [tasks])
+
   const[filter, setFilter] = useState("all")
 
   function addTasks(text) {
